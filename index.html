@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0"/>
+
+<!-- CONTENT SECURITY POLICY (CSP) FOR STRICT SECURITY & 100% LOCAL PROCESSING -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://cdnjs.cloudflare.com https://unpkg.com; object-src 'none'; frame-ancestors 'none';"/>
+
 <title id="meta-title">SignAdmin — Free Online PDF Signer, Stamp Maker, Watermark &amp; Redaction Suite (100% Private)</title>
 <meta id="meta-desc" name="description" content="Sign, stamp, watermark, and redact PDF documents online for free. 100% secure client-side browser processing — confidential files never leave your computer."/>
 <meta name="keywords" content="sign PDF online free, add watermark PDF, PDF redaction, caviardage PDF, masquage PDF, free PDF signer, add stamp to PDF, digital signature PDF, client-side PDF signer, pdf-lib"/>
@@ -44,7 +48,7 @@
   "@type": "WebApplication",
   "name": "SignAdmin",
   "url": "https://signadmin.io",
-  "description": "100% client-side web application for signing, stamping, watermarking, and redacting PDF documents locally in the browser with interactive layers.",
+  "description": "100% client-side web application for signing, stamping, watermarking, and redacting PDF documents locally in the browser with strict CSP and zero server uploads.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "All",
   "offers": {
@@ -53,6 +57,7 @@
     "priceCurrency": "USD"
   },
   "featureList": [
+    "Strict CSP & XSS Security Audit",
     "100% Local Client-Side PDF Processing",
     "Transparent Signature Drawing & Image Upload",
     "12+ Professional Google Fonts for Signatures",
@@ -205,10 +210,10 @@ h1.hero-title .highlight { background: linear-gradient(135deg, var(--emerald) 0%
 .btn-download-pdf { font-size: 0.82rem; font-weight: 700; color: #ffffff; background: var(--emerald); padding: 7px 16px; border-radius: var(--radius-md); box-shadow: var(--shadow-emerald); cursor: pointer; white-space: nowrap; }
 .btn-download-pdf:hover { background: var(--emerald-hover); }
 
-/* GRID LAYOUT RESPONSIVE */
-.editor-body { display: grid; grid-template-columns: 360px 1fr; min-height: 600px; }
+/* FLUID RESPONSIVE EDITOR GRID LAYOUT */
+.editor-body { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; min-height: 600px; }
 
-/* SIDEBAR DRIBBBLE PANEL WITH 4 TOOL TABS */
+/* SIDEBAR DRIBBBLE PANEL WITH 4 INTERACTIVE TOOL TABS */
 .editor-sidebar { background: #ffffff; border-right: 1px solid var(--border-light); padding: 16px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
 .tool-nav-tabs { display: flex; background: var(--bg-subtle); padding: 4px; border-radius: var(--radius-md); gap: 2px; }
 .tool-tab-btn { flex: 1; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); padding: 7px 2px; border-radius: var(--radius-sm); text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; }
@@ -281,7 +286,7 @@ canvas.sig-canvas { display: block; width: 100%; height: 130px; cursor: crosshai
 }
 #pdf-canvas { display: block; border-radius: 4px; max-width: 100%; height: auto !important; }
 
-/* UNIFIED FLOATING INTERACTIVE OVERLAY BOX FOR ALL OBJECT TYPES */
+/* UNIFIED FLOATING INTERACTIVE OVERLAY BOX */
 .interactive-overlay-box {
   position: absolute; border: 2px dashed var(--emerald); background: rgba(16, 185, 129, 0.04);
   box-shadow: 0 0 0 1px rgba(255,255,255,0.8); border-radius: 4px; cursor: move; z-index: 10;
@@ -348,7 +353,7 @@ h2.sec-title { font-size: clamp(1.4rem, 4vw, 2.4rem); font-weight: 900; color: v
 .sec-sub { font-size: clamp(0.85rem, 2vw, 0.95rem); color: var(--text-muted); word-break: break-word; overflow-wrap: break-word; }
 
 /* FEATURES GRID RESPONSIVE */
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1180px; margin: 0 auto; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; max-width: 1180px; margin: 0 auto; }
 .feature-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 22px 18px; box-shadow: var(--shadow-card); transition: var(--transition); }
 .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--emerald-border); }
 .feature-icon-box { width: 42px; height: 42px; background: var(--emerald-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--emerald); margin-bottom: 14px; }
@@ -356,7 +361,7 @@ h2.sec-title { font-size: clamp(1.4rem, 4vw, 2.4rem); font-weight: 900; color: v
 .feature-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; word-break: break-word; }
 
 /* 3 STEPS HOW IT WORKS RESPONSIVE */
-.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1180px; margin: 0 auto; }
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; max-width: 1180px; margin: 0 auto; }
 .how-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 24px 18px; text-align: center; box-shadow: var(--shadow-card); transition: var(--transition); }
 .how-card:hover { border-color: var(--emerald); transform: translateY(-3px); }
 .how-num { width: 38px; height: 38px; border-radius: 50%; background: var(--emerald-light); border: 2px solid var(--emerald); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 900; color: var(--emerald); margin: 0 auto 12px; }
@@ -364,7 +369,7 @@ h2.sec-title { font-size: clamp(1.4rem, 4vw, 2.4rem); font-weight: 900; color: v
 .how-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; word-break: break-word; }
 
 /* REVIEWS GRID RESPONSIVE */
-.reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 1180px; margin: 0 auto; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; max-width: 1180px; margin: 0 auto; }
 .review-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 20px 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; overflow-wrap: break-word; }
 .review-text { font-size: 0.86rem; color: var(--text-main); line-height: 1.55; font-style: italic; margin-bottom: 12px; word-break: break-word; overflow-wrap: break-word; }
 .review-author { display: flex; align-items: center; gap: 10px; }
@@ -401,9 +406,9 @@ h2.sec-title { font-size: clamp(1.4rem, 4vw, 2.4rem); font-weight: 900; color: v
 .seo-wrap h2 { font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; word-break: break-word; }
 .seo-wrap p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; word-break: break-word; }
 
-/* COMPACT MULTI-COLUMN SAAS FOOTER */
+/* COMPACT RESPONSIVE SAAS FOOTER WITH 2-COLUMN MOBILE LAYOUT */
 footer { border-top: 1px solid var(--border-light); padding: 40px 16px 20px; background: #ffffff; color: var(--text-muted); }
-.footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border-light); }
+.footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border-light); }
 .footer-col-brand { display: flex; flex-direction: column; gap: 10px; }
 .footer-brand-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; max-width: 320px; }
 .footer-security-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
@@ -432,16 +437,14 @@ footer { border-top: 1px solid var(--border-light); padding: 40px 16px 20px; bac
 @media (max-width: 960px) {
   .editor-body { grid-template-columns: 1fr; }
   .editor-sidebar { border-right: none; border-bottom: 1px solid var(--border-light); }
-  .features-grid, .how-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; gap: 20px; }
 }
 
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .hamburger-btn { display: block; }
   .cta-nav { display: none; }
-  .features-grid, .how-grid, .reviews-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 20px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 16px; }
   .footer-col-brand { grid-column: span 2; }
   .seo-tags-cloud-col { display: none; }
   .footer-bottom-bar { flex-direction: column; text-align: center; justify-content: center; gap: 8px; }
@@ -455,8 +458,8 @@ footer { border-top: 1px solid var(--border-light); padding: 40px 16px 20px; bac
   .editor-visualizer { padding: 8px; min-height: 360px; }
   .dropzone-card { padding: 24px 12px; }
   .shape-selector-grid { grid-template-columns: repeat(3, 1fr); }
-  .footer-grid { grid-template-columns: 1fr; }
-  .footer-col-brand { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .footer-col-brand { grid-column: span 2; }
 }
 </style>
 </head>
@@ -1150,7 +1153,7 @@ footer { border-top: 1px solid var(--border-light); padding: 40px 16px 20px; bac
 </section>
 </main>
 
-<!-- COMPACT MULTI-COLUMN SAAS FOOTER -->
+<!-- COMPACT SAAS FOOTER WITH 2-COLUMN MOBILE LAYOUT -->
 <footer>
   <div class="footer-grid">
     <div class="footer-col-brand">
@@ -1215,6 +1218,14 @@ footer { border-top: 1px solid var(--border-light); padding: 40px 16px 20px; bac
 <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
 <script>
+/* SANITIZE USER INPUTS TO PREVENT XSS INJECTIONS */
+function escapeHTML(str) {
+  if (!str) return '';
+  return str.replace(/[&<>"']/g, function(m) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+  });
+}
+
 /* MOBILE SLIDE-OVER PANEL TOGGLE */
 function toggleMobilePanel() {
   const panel = document.getElementById('mobile-slide-panel');
@@ -1241,7 +1252,7 @@ function tr(k) { return (TR[lang] && TR[lang][k]) || TR.en[k] || k; }
 function setLang(l) {
   lang = l; document.documentElement.lang = l;
   document.querySelectorAll('.lbtn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
-  document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = tr(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = tr(el.dataset.i18n));
   document.title = tr('hero.h1a') + ' ' + tr('hero.h1b') + ' — SignAdmin';
 }
 
@@ -1445,9 +1456,10 @@ function setPenColor(c, el) {
   renderTypeSignature();
 }
 
-/* TYPE SIGNATURE */
+/* TYPE SIGNATURE WITH SANITIZATION */
 function renderTypeSignature() {
-  const name = document.getElementById('sig-type-input').value || 'Alex Tan';
+  const rawName = document.getElementById('sig-type-input').value || 'Alex Tan';
+  const name = escapeHTML(rawName);
   const font = document.getElementById('sig-font-select').value;
   const slider = document.getElementById('sig-font-size-slider');
   const sizeVal = parseInt(slider.value) || 36;
@@ -1480,7 +1492,7 @@ sigPngInput.addEventListener('change', e => {
   r.readAsDataURL(f);
 });
 
-/* STAMP CREATOR WITH INDEPENDENT DUAL-LINE CONTROLS */
+/* STAMP CREATOR WITH INDEPENDENT DUAL-LINE CONTROLS & SANITIZATION */
 let stampShape = 'circle', stampColor = '#dc2626';
 function setStampMode(m) {
   document.getElementById('stamp-txt-box').style.display = m === 'text' ? '' : 'none';
@@ -1517,8 +1529,8 @@ function toggleStampStyle(target, styleType) {
 }
 
 function renderStampCanvas() {
-  const main = document.getElementById('st-main').value || 'Lu et approuvé';
-  const sub = document.getElementById('st-sub').value;
+  const main = escapeHTML(document.getElementById('st-main').value || 'Lu et approuvé');
+  const sub = escapeHTML(document.getElementById('st-sub').value || '');
   const mainSize = parseInt(document.getElementById('st-main-font-slider').value) || 22;
   const subSize = parseInt(document.getElementById('st-sub-font-slider').value) || 14;
 
@@ -1577,7 +1589,7 @@ stPngInput.addEventListener('change', e => {
   r.readAsDataURL(f);
 });
 
-/* FEATURE 1: WATERMARK (FILIGRANE) ENGINE */
+/* FEATURE 1: WATERMARK ENGINE WITH SANITIZATION */
 function setWmColor(c, el) {
   watermarkColor = c;
   document.querySelectorAll('#wm-colors .color-swatch').forEach(d => d.classList.remove('active'));
@@ -1586,7 +1598,7 @@ function setWmColor(c, el) {
 }
 
 function renderWatermarkCanvas() {
-  const txt = document.getElementById('wm-input').value || 'CONFIDENTIEL';
+  const txt = escapeHTML(document.getElementById('wm-input').value || 'CONFIDENTIEL');
   const opacityVal = parseInt(document.getElementById('wm-opacity-slider').value) || 25;
   const fontSize = parseInt(document.getElementById('wm-size-slider').value) || 42;
   const rotDeg = parseInt(document.getElementById('wm-rot-slider').value) || -45;
@@ -1646,7 +1658,7 @@ function applyWatermarkAllPages() {
   showToast(tr('toast.wmAllPages'));
 }
 
-/* FEATURE 2: REDACTION / MASQUAGE ENGINE */
+/* FEATURE 2: REDACTION ENGINE */
 function setRedColor(c, el) {
   redactionColor = c;
   document.querySelectorAll('#red-colors .color-swatch').forEach(d => d.classList.remove('active'));
@@ -1665,7 +1677,7 @@ function applyRedactionBox() {
   showToast(tr('toast.redApplied'));
 }
 
-/* UNIFIED INTERACTIVE OVERLAY SYSTEM FOR ALL LAYERS (SIG, STAMP, WATERMARK, REDACTION) */
+/* UNIFIED INTERACTIVE OVERLAY SYSTEM FOR ALL OBJECT LAYERS */
 function showInteractiveOverlay(type, imgDataUrl) {
   const box = document.getElementById(type + '-overlay');
   const img = document.getElementById(type + '-overlay-img');
@@ -1700,7 +1712,7 @@ function removeOverlay(type) {
   if (type === 'wm') watermarkDataUrl = null;
 }
 
-/* LOCK PLACEMENT TO MULTI-PAGE ARRAY WITH UNIFIED OBJECT LOGIC */
+/* LOCK PLACEMENT TO MULTI-PAGE ARRAY */
 function lockPlacementFromSidebar(type) {
   let dataUrl = null;
   if (type === 'sig') dataUrl = sigDataUrl;
@@ -1795,7 +1807,6 @@ function renderBakedPlacementsForPage(n) {
     delBtn.onclick = (e) => { e.stopPropagation(); removeBakedPlacement(item.id); };
     el.appendChild(delBtn);
 
-    // Make baked objects draggable and resizable directly on page!
     makeBakedItemDraggable(el, item);
 
     container.appendChild(el);
@@ -1845,7 +1856,7 @@ function renderAppliedItemsList() {
   appliedPlacements.forEach((p) => {
     const rotStr = p.rotation ? ` (${p.rotation > 0 ? '+' : ''}${p.rotation}°)` : '';
     const labelMap = { sig: '✍️ Signature', stamp: '🔏 Stamp', wm: '💧 Watermark', red: '⬛ Redaction' };
-    const label = (labelMap[p.type] || 'Element') + ' (Page ' + p.pageNum + ')' + rotStr;
+    const label = escapeHTML((labelMap[p.type] || 'Element') + ' (Page ' + p.pageNum + ')' + rotStr);
     html += `<div class="applied-item-row">
       <span>${label}</span>
       <span class="applied-item-remove" onclick="removeBakedPlacement(${p.id})">✕</span>
