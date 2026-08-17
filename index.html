@@ -89,8 +89,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
-body { font-family: var(--font-main); background: var(--bg-app); color: var(--text-main); line-height: 1.5; overflow-x: hidden; min-height: 100vh; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-size-adjust: 100%; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body { font-family: var(--font-main); background: var(--bg-app); color: var(--text-main); line-height: 1.5; overflow-x: hidden; width: 100%; min-height: 100vh; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font-family: inherit; border: none; outline: none; background: none; }
 img { max-width: 100%; height: auto; display: block; }
@@ -99,37 +99,48 @@ img { max-width: 100%; height: auto; display: block; }
 .ambient-orb-1 { position: absolute; width: 800px; height: 800px; top: -300px; left: 50%; transform: translateX(-50%); background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%); }
 .ambient-orb-2 { position: absolute; width: 600px; height: 600px; bottom: -200px; right: -100px; background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%); }
 
-.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+.container { max-width: 1180px; width: 100%; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; box-sizing: border-box; }
 
-/* HEADER RESPONSIVE */
+/* HEADER & HAMBURGER MENU */
 header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 64px;
-  display: flex; align-items: center; padding: 0 16px; background: rgba(255, 255, 255, 0.92);
+  display: flex; align-items: center; padding: 0 20px; background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-light);
 }
 .nav { max-width: 1180px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.5px; color: var(--text-main); white-space: nowrap; }
 .logo-icon-svg { flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(16, 185, 129, 0.25)); }
 
-.nav-links { display: flex; align-items: center; gap: 2px; }
-.nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); padding: 6px 10px; border-radius: var(--radius-sm); transition: var(--transition); white-space: nowrap; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); padding: 6px 12px; border-radius: var(--radius-sm); transition: var(--transition); white-space: nowrap; }
 .nav-links a:hover { color: var(--text-main); background: var(--bg-subtle); }
 
-.nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .lang-pill { display: flex; gap: 2px; background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 8px; padding: 2px; }
 .lbtn { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); padding: 4px 8px; border-radius: 6px; transition: var(--transition); cursor: pointer; }
 .lbtn.active, .lbtn:hover { background: var(--bg-card); color: var(--emerald); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
 
 .cta-nav {
-  font-size: 0.8rem; font-weight: 600; background: var(--emerald); color: #ffffff;
+  font-size: 0.82rem; font-weight: 600; background: var(--emerald); color: #ffffff;
   padding: 8px 16px; border-radius: var(--radius-sm); transition: var(--transition); box-shadow: var(--shadow-emerald); white-space: nowrap;
 }
 .cta-nav:hover { background: var(--emerald-hover); }
 
+.hamburger-btn { display: none; font-size: 1.4rem; color: var(--text-main); cursor: pointer; padding: 4px 8px; border-radius: 6px; background: var(--bg-subtle); border: 1px solid var(--border-light); }
+
+/* MOBILE NAVIGATION DROPDOWN */
+.mobile-nav-dropdown {
+  display: none; position: fixed; top: 64px; left: 0; right: 0; background: #ffffff;
+  border-bottom: 1px solid var(--border-light); padding: 16px 20px; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow-lg); z-index: 199; transform: translateY(-100%); transition: transform 0.3s ease;
+}
+.mobile-nav-dropdown.show { display: flex; transform: translateY(0); }
+.mobile-nav-dropdown a { font-size: 0.92rem; font-weight: 600; color: var(--text-main); padding: 10px; border-radius: var(--radius-sm); background: var(--bg-subtle); text-align: center; }
+
 /* HERO APP RESPONSIVE */
-.hero-app { padding: 84px 16px 36px; position: relative; z-index: 1; }
+.hero-app { padding: 84px 16px 32px; position: relative; z-index: 1; }
 .hero-header { text-align: center; max-width: 720px; margin: 0 auto 20px; }
-.hero-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--emerald); background: var(--emerald-light); border: 1px solid var(--emerald-border); padding: 4px 12px; border-radius: 99px; margin-bottom: 12px; max-width: 100%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--emerald); background: var(--emerald-light); border: 1px solid var(--emerald-border); padding: 4px 12px; border-radius: 99px; margin-bottom: 12px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
 
 h1.hero-title { font-size: clamp(1.6rem, 5vw, 3.2rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.8px; color: var(--text-main); margin-bottom: 10px; word-break: break-word; overflow-wrap: break-word; }
@@ -288,75 +299,75 @@ canvas.sig-canvas { display: block; width: 100%; height: 130px; cursor: crosshai
 .ticker-item { display: flex; align-items: center; gap: 8px; padding: 0 24px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); border-right: 1px solid var(--border-light); white-space: nowrap; }
 
 /* SECTIONS RESPONSIVE */
-.section { padding: 60px 16px; }
-.sec-header { text-align: center; max-width: 650px; margin: 0 auto 36px; }
+.section { padding: 56px 16px; }
+.sec-header { text-align: center; max-width: 650px; margin: 0 auto 32px; }
 .sec-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald); background: var(--emerald-light); border: 1px solid var(--emerald-border); padding: 4px 12px; border-radius: 99px; margin-bottom: 10px; }
-h2.sec-title { font-size: clamp(1.4rem, 4vw, 2.4rem); font-weight: 900; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.5px; word-break: break-word; }
-.sec-sub { font-size: clamp(0.85rem, 2vw, 0.95rem); color: var(--text-muted); word-break: break-word; }
+h2.sec-title { font-size: clamp(1.4rem, 4vw, 2.4rem); font-weight: 900; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.5px; word-break: break-word; overflow-wrap: break-word; }
+.sec-sub { font-size: clamp(0.85rem, 2vw, 0.95rem); color: var(--text-muted); word-break: break-word; overflow-wrap: break-word; }
 
 /* FEATURES GRID RESPONSIVE */
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1180px; margin: 0 auto; }
-.feature-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 24px 20px; box-shadow: var(--shadow-card); transition: var(--transition); }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1180px; margin: 0 auto; }
+.feature-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 22px 18px; box-shadow: var(--shadow-card); transition: var(--transition); }
 .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--emerald-border); }
-.feature-icon-box { width: 44px; height: 44px; background: var(--emerald-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--emerald); margin-bottom: 16px; }
-.feature-title { font-size: 1.0rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
-.feature-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+.feature-icon-box { width: 42px; height: 42px; background: var(--emerald-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--emerald); margin-bottom: 14px; }
+.feature-title { font-size: 0.98rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px; word-break: break-word; }
+.feature-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; word-break: break-word; }
 
 /* 3 STEPS HOW IT WORKS RESPONSIVE */
-.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1180px; margin: 0 auto; }
-.how-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 28px 20px; text-align: center; box-shadow: var(--shadow-card); transition: var(--transition); }
+.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1180px; margin: 0 auto; }
+.how-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 24px 18px; text-align: center; box-shadow: var(--shadow-card); transition: var(--transition); }
 .how-card:hover { border-color: var(--emerald); transform: translateY(-3px); }
-.how-num { width: 40px; height: 40px; border-radius: 50%; background: var(--emerald-light); border: 2px solid var(--emerald); display: flex; align-items: center; justify-content: center; font-size: 1.0rem; font-weight: 900; color: var(--emerald); margin: 0 auto 14px; }
-.how-title { font-size: 1.0rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
-.how-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+.how-num { width: 38px; height: 38px; border-radius: 50%; background: var(--emerald-light); border: 2px solid var(--emerald); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 900; color: var(--emerald); margin: 0 auto 12px; }
+.how-title { font-size: 0.98rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px; word-break: break-word; }
+.how-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; word-break: break-word; }
 
 /* REVIEWS GRID RESPONSIVE */
-.reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1180px; margin: 0 auto; }
-.review-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 24px 20px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; }
-.review-text { font-size: 0.88rem; color: var(--text-main); line-height: 1.55; font-style: italic; margin-bottom: 14px; }
+.reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 1180px; margin: 0 auto; }
+.review-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 20px 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; overflow-wrap: break-word; }
+.review-text { font-size: 0.86rem; color: var(--text-main); line-height: 1.55; font-style: italic; margin-bottom: 12px; word-break: break-word; overflow-wrap: break-word; }
 .review-author { display: flex; align-items: center; gap: 10px; }
-.author-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--emerald-light); color: var(--emerald); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; border: 1px solid var(--emerald-border); flex-shrink: 0; }
-.author-name { font-size: 0.82rem; font-weight: 800; color: var(--text-main); }
-.author-role { font-size: 0.72rem; color: var(--text-muted); }
+.author-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--emerald-light); color: var(--emerald); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.88rem; border: 1px solid var(--emerald-border); flex-shrink: 0; }
+.author-name { font-size: 0.82rem; font-weight: 800; color: var(--text-main); word-break: break-word; }
+.author-role { font-size: 0.72rem; color: var(--text-muted); word-break: break-word; }
 
 /* FAQ ACCORDION SECTION RESPONSIVE */
 .faq-wrap { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
 .faq-item { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); overflow: hidden; transition: var(--transition); box-shadow: var(--shadow-card); }
 .faq-item:hover { border-color: var(--emerald-border); }
-.faq-question { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; font-size: 0.9rem; font-weight: 700; color: var(--text-main); cursor: pointer; user-select: none; gap: 10px; }
-.faq-icon { font-size: 1.2rem; font-weight: 400; color: var(--emerald); transition: transform 0.3s ease; flex-shrink: 0; }
+.faq-question { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; font-size: 0.88rem; font-weight: 700; color: var(--text-main); cursor: pointer; user-select: none; gap: 10px; word-break: break-word; }
+.faq-icon { font-size: 1.1rem; font-weight: 400; color: var(--emerald); transition: transform 0.3s ease; flex-shrink: 0; }
 .faq-item.active .faq-icon { transform: rotate(45deg); }
-.faq-answer { padding: 0 20px 16px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; display: none; border-top: 1px solid transparent; }
+.faq-answer { padding: 0 18px 16px; font-size: 0.84rem; color: var(--text-muted); line-height: 1.55; display: none; border-top: 1px solid transparent; word-break: break-word; }
 .faq-item.active .faq-answer { display: block; border-top-color: var(--border-light); padding-top: 12px; }
 
 /* CALL TO ACTION BANNER RESPONSIVE */
-.cta-banner-section { padding: 60px 16px; }
+.cta-banner-section { padding: 48px 16px; }
 .cta-banner-card {
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff;
-  border-radius: var(--radius-xl); padding: 40px 20px; text-align: center; max-width: 1180px; margin: 0 auto;
-  position: relative; overflow: hidden; box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-xl); padding: 36px 20px; text-align: center; max-width: 1180px; margin: 0 auto;
+  position: relative; overflow: hidden; box-shadow: var(--shadow-lg); box-sizing: border-box;
 }
 .cta-banner-card::before { content:''; position: absolute; width: 300px; height: 300px; top:-150px; right:-80px; background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%); }
-.cta-banner-title { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 900; margin-bottom: 10px; letter-spacing: -0.5px; word-break: break-word; }
-.cta-banner-sub { font-size: 0.9rem; color: #94a3b8; max-width: 500px; margin: 0 auto 24px; }
-.btn-cta-large { font-size: 0.9rem; font-weight: 800; color: #ffffff; background: var(--emerald); padding: 12px 28px; border-radius: var(--radius-md); box-shadow: var(--shadow-emerald); display: inline-block; cursor: pointer; transition: var(--transition); white-space: nowrap; }
+.cta-banner-title { font-size: clamp(1.3rem, 4vw, 2.2rem); font-weight: 900; margin-bottom: 10px; letter-spacing: -0.5px; word-break: break-word; overflow-wrap: break-word; }
+.cta-banner-sub { font-size: 0.88rem; color: #94a3b8; max-width: 500px; margin: 0 auto 20px; word-break: break-word; }
+.btn-cta-large { font-size: 0.88rem; font-weight: 800; color: #ffffff; background: var(--emerald); padding: 12px 26px; border-radius: var(--radius-md); box-shadow: var(--shadow-emerald); display: inline-block; cursor: pointer; transition: var(--transition); white-space: nowrap; }
 .btn-cta-large:hover { background: var(--emerald-hover); transform: translateY(-2px); }
 
 /* SEO CONTENT SECTION */
-.seo-section { padding: 50px 16px; border-top: 1px solid var(--border-light); background: #ffffff; }
+.seo-section { padding: 40px 16px; border-top: 1px solid var(--border-light); background: #ffffff; }
 .seo-wrap { max-width: 860px; margin: 0 auto; }
-.seo-wrap h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; word-break: break-word; }
-.seo-wrap p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+.seo-wrap h2 { font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; word-break: break-word; }
+.seo-wrap p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; word-break: break-word; }
 
-/* MULTI-COLUMN SAAS FOOTER RESPONSIVE */
-footer { border-top: 1px solid var(--border-light); padding: 48px 16px 24px; background: #ffffff; color: var(--text-muted); }
-.footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border-light); }
-.footer-col-brand { display: flex; flex-direction: column; gap: 12px; }
-.footer-brand-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; max-width: 320px; }
-.footer-security-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+/* COMPACT MULTI-COLUMN SAAS FOOTER */
+footer { border-top: 1px solid var(--border-light); padding: 40px 16px 20px; background: #ffffff; color: var(--text-muted); }
+.footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border-light); }
+.footer-col-brand { display: flex; flex-direction: column; gap: 10px; }
+.footer-brand-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; max-width: 320px; }
+.footer-security-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
 .sec-badge-pill { font-size: 0.68rem; font-weight: 700; color: var(--emerald); background: var(--emerald-light); border: 1px solid var(--emerald-border); padding: 3px 8px; border-radius: 6px; }
 
-.footer-col-title { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; text-text-transform: uppercase; color: var(--text-main); margin-bottom: 12px; }
+.footer-col-title { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-main); margin-bottom: 10px; }
 .footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .footer-links-list a { font-size: 0.82rem; color: var(--text-muted); transition: var(--transition); }
 .footer-links-list a:hover { color: var(--emerald); }
@@ -365,8 +376,8 @@ footer { border-top: 1px solid var(--border-light); padding: 48px 16px 24px; bac
 .seo-tag-link { font-size: 0.7rem; color: var(--text-muted); background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 3px 7px; border-radius: 4px; transition: var(--transition); }
 .seo-tag-link:hover { color: var(--emerald); border-color: var(--emerald-border); background: var(--emerald-light); }
 
-.footer-bottom-bar { max-width: 1180px; margin: 24px auto 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; }
-.footer-bottom-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.footer-bottom-bar { max-width: 1180px; margin: 20px auto 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; }
+.footer-bottom-links { display: flex; gap: 12px; flex-wrap: wrap; }
 .footer-bottom-links a { color: var(--text-muted); transition: var(--transition); }
 .footer-bottom-links a:hover { color: var(--emerald); }
 
@@ -380,25 +391,33 @@ footer { border-top: 1px solid var(--border-light); padding: 48px 16px 24px; bac
   .editor-body { grid-template-columns: 1fr; }
   .editor-sidebar { border-right: none; border-bottom: 1px solid var(--border-light); }
   .features-grid, .how-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
 }
 
 @media (max-width: 768px) {
-  .nav-links { display: none; } /* Hide text links on smartphone header for clean layout */
+  .nav-links { display: none; } /* Hide text links on header */
+  .hamburger-btn { display: block; } /* Show Hamburger Menu Button */
+  .cta-nav { display: none; } /* Hide CTA in bar, shown inside mobile dropdown */
   .features-grid, .how-grid, .reviews-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
-  .footer-bottom-bar { flex-direction: column; text-align: center; justify-content: center; }
+  
+  /* Compact 2-column mobile footer */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 20px; }
+  .footer-col-brand { grid-column: span 2; }
+  .seo-tags-cloud-col { display: none; } /* Hide visible SEO keyword wall on smartphone for clean layout */
+  
+  .footer-bottom-bar { flex-direction: column; text-align: center; justify-content: center; gap: 8px; }
   .editor-topbar { flex-direction: column; align-items: stretch; gap: 8px; }
   .topbar-actions { justify-content: space-between; width: 100%; }
   .ed-filename { max-width: 100%; }
 }
 
 @media (max-width: 480px) {
-  .cta-nav { padding: 6px 12px; font-size: 0.75rem; }
   .logo { font-size: 1.0rem; }
-  .editor-visualizer { padding: 8px; min-height: 380px; }
-  .dropzone-card { padding: 28px 14px; }
+  .editor-visualizer { padding: 8px; min-height: 360px; }
+  .dropzone-card { padding: 24px 12px; }
   .shape-selector-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-col-brand { grid-column: span 1; }
 }
 </style>
 </head>
@@ -439,9 +458,20 @@ footer { border-top: 1px solid var(--border-light); padding: 48px 16px 24px; bac
         <button class="lbtn" data-lang="es" onclick="setLang('es')">ES</button>
       </div>
       <a href="#editor" class="cta-nav" data-i18n="cta">Sign PDF Now →</a>
+      <button class="hamburger-btn" id="hamb-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
     </div>
   </nav>
 </header>
+
+<!-- MOBILE HAMBURGER MENU DROPDOWN -->
+<div class="mobile-nav-dropdown" id="mobile-menu">
+  <a href="#editor" onclick="toggleMobileMenu()" data-i18n="nav.editor">Editor</a>
+  <a href="#features" onclick="toggleMobileMenu()" data-i18n="nav.features">Features</a>
+  <a href="#how" onclick="toggleMobileMenu()" data-i18n="nav.how">How it Works</a>
+  <a href="#faq" onclick="toggleMobileMenu()" data-i18n="nav.faq">FAQ</a>
+  <a href="#about" onclick="toggleMobileMenu()" data-i18n="nav.about">About</a>
+  <a href="#editor" onclick="toggleMobileMenu()" style="background:var(--emerald); color:#fff; font-weight:700;" data-i18n="cta">Sign PDF Now →</a>
+</div>
 
 <main>
 <!-- HERO APP WORKSPACE -->
@@ -874,13 +904,13 @@ footer { border-top: 1px solid var(--border-light); padding: 48px 16px 24px; bac
 </section>
 </main>
 
-<!-- MULTI-COLUMN SAAS FOOTER -->
+<!-- COMPACT MULTI-COLUMN SAAS FOOTER -->
 <footer>
   <div class="footer-grid">
     <!-- Col 1: Brand & Security -->
     <div class="footer-col-brand">
       <a class="logo" href="/">
-        <svg class="logo-icon-svg" width="28" height="28" viewBox="0 0 36 36" fill="none">
+        <svg class="logo-icon-svg" width="26" height="26" viewBox="0 0 36 36" fill="none">
           <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#sgGrad)" fill-opacity="0.15" stroke="url(#sgGrad)" stroke-width="1.8"/>
           <path d="M10 14L18 8L26 14" stroke="url(#sgGrad)" stroke-width="3" stroke-linecap="round"/>
           <path d="M10 21L18 15L26 21" stroke="url(#sgGrad)" stroke-width="3" stroke-linecap="round"/>
@@ -895,43 +925,37 @@ footer { border-top: 1px solid var(--border-light); padding: 48px 16px 24px; bac
       </div>
     </div>
 
-    <!-- Col 2: Quick Links -->
+    <!-- Col 2: Navigation Links -->
     <div>
-      <div class="footer-col-title" data-i18n="foot.c1">Quick Tools</div>
+      <div class="footer-col-title" data-i18n="foot.c1">Navigation</div>
       <ul class="footer-links-list">
         <li><a href="#editor" data-i18n="nav.editor">PDF Editor</a></li>
-        <li><a href="#editor" data-i18n="foot.draw">Draw Signature</a></li>
-        <li><a href="#editor" data-i18n="foot.type">Cursive Generator</a></li>
-        <li><a href="#editor" data-i18n="foot.stamp">Official Stamp Maker</a></li>
         <li><a href="#features" data-i18n="nav.features">Key Features</a></li>
+        <li><a href="#how" data-i18n="nav.how">How It Works</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
       </ul>
     </div>
 
-    <!-- Col 3: Resources & Privacy -->
+    <!-- Col 3: Legal & Security -->
     <div>
       <div class="footer-col-title" data-i18n="foot.c2">Security &amp; Legal</div>
       <ul class="footer-links-list">
         <li><a href="#about" data-i18n="foot.privacy">100% Local Privacy</a></li>
-        <li><a href="#how" data-i18n="nav.how">How It Works</a></li>
-        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        <li><a href="#about" data-i18n="foot.eidas">eIDAS Compliance</a></li>
         <li><a href="#editor" data-i18n="foot.multi">Multi-Page Signing</a></li>
         <li><a href="#about" data-i18n="nav.about">About SignAdmin</a></li>
       </ul>
     </div>
 
-    <!-- Col 4: SEO Keywords Cloud -->
-    <div>
-      <div class="footer-col-title" data-i18n="foot.c3">International Keywords</div>
+    <!-- Col 4: SEO Keywords Cloud (Desktop Only) -->
+    <div class="seo-tags-cloud-col">
+      <div class="footer-col-title" data-i18n="foot.c3">Keywords</div>
       <div class="seo-tags-cloud">
         <a class="seo-tag-link" href="#editor">Signer PDF en ligne</a>
         <a class="seo-tag-link" href="#editor">Firmar PDF gratis</a>
         <a class="seo-tag-link" href="#editor">PDF Stamp Maker</a>
-        <a class="seo-tag-link" href="#editor">Signature PDF sans inscription</a>
         <a class="seo-tag-link" href="#editor">Tampon officiel PDF</a>
         <a class="seo-tag-link" href="#editor">Free PDF Signer</a>
-        <a class="seo-tag-link" href="#editor">Sello PDF online</a>
-        <a class="seo-tag-link" href="#editor">Client-side PDF-lib</a>
-        <a class="seo-tag-link" href="#editor">Signature manuscrite PDF</a>
       </div>
     </div>
   </div>
@@ -949,11 +973,25 @@ footer { border-top: 1px solid var(--border-light); padding: 48px 16px 24px; bac
 <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
 <script>
+/* HAMBURGER MENU TOGGLE */
+function toggleMobileMenu() {
+  const m = document.getElementById('mobile-menu');
+  const btn = document.getElementById('hamb-btn');
+  const isOpen = m.classList.contains('show');
+  if (isOpen) {
+    m.classList.remove('show');
+    btn.textContent = '☰';
+  } else {
+    m.classList.add('show');
+    btn.textContent = '✕';
+  }
+}
+
 /* DICTIONARY i18n */
 const TR = {
-en:{"nav.editor":"Editor","nav.features":"Features","nav.how":"How it Works","nav.faq":"FAQ","nav.about":"About","cta":"Sign PDF Now →","hero.badge":"✨ 100% Free & Private PDF Editor","hero.h1a":"Sign & Stamp","hero.h1b":"Any PDF Online","hero.sub":"Fast, secure PDF signing. Transparent PNG signatures, multi-page support & instant local download.","dz.title":"Drop your PDF document here","dz.sub":"or click to browse — 100% private & local processing","dz.btn":"Choose PDF File","tab.sig":"Signature","tab.stamp":"Stamp","sig.draw":"Draw","sig.img":"Image","sig.type":"Type","sig.canvas":"Draw Signature (Transparent BG)","sig.clear":"Clear","sig.apply":"✓ Preview on Document","sig.upload":"Upload PNG Image","sig.png.hint":"Click or drag a transparent PNG","sig.typeText":"Your Name","sig.color":"Color","sig.pos":"Target Page & Position (px)","sig.page":"Target Page","sig.lockPageBtn":"✓ Lock Signature on Page","pos.w":"Width","pos.h":"Height","stamp.text":"Text","stamp.png":"PNG","stamp.main":"Main Text","stamp.sub":"Sub Text","stamp.shape":"Shape Style","stamp.color":"Color","stamp.apply":"✓ Preview Stamp on Document","stamp.png.label":"Import PNG Stamp","stamp.png.hint":"Click or drag PNG (transparent bg)","stamp.pos":"Target Page & Position (px)","stamp.page":"Target Page","stamp.lockPageBtn":"✓ Lock Stamp on Page","sh.c":"Circle","sh.r":"Rect","sh.s":"Square","prev.dl":"⬇ Download Signed PDF","prev.newPdf":"✕ New PDF","applied.title":"Applied Signatures & Stamps","applied.empty":"No signatures applied yet.","feat.badge":"Next-Level Features","feat.title":"Everything You Need for Smarter PDF Signing","feat.sub":"Powerful, 100% client-side tools that automate signatures, stamps, and keep every document secure.","f1.t":"100% Transparent Signatures","f1.d":"Drawn signatures and imported PNGs maintain total background transparency over your PDF text with zero white boxes.","f2.t":"Multi-Page Document Signing","f2.d":"Commit signatures page by page across multi-page documents before downloading everything in one single click.","f3.t":"Drag & Resize Handles","f3.d":"Position and scale your signatures or stamps visually with interactive corner handles directly on the rendered document.","f4.t":"Custom Stamp Generator","f4.d":"Create official round, rectangular, or square approval seals with custom text, subtext, and signature colors.","f5.t":"Cursive Font Generator","f5.d":"Type your name to generate a beautiful handwritten signature in seconds using specialized Google Fonts.","f6.t":"Zero Server Uploads","f6.d":"Powered 100% locally by pdf-lib & PDF.js in WebAssembly. Your files never leave your browser engine.","how.badge":"Easy & Fast","how.title":"Sign & Stamp Any PDF in 3 Simple Steps","how.sub":"No account required, no software installation, 100% free forever.","s1.t":"Upload Your PDF","s1.d":"Drag and drop your PDF file into the dropzone. It opens instantly inside your browser.","s2.t":"Position & Lock","s2.d":"Draw, type or import your signature, then drag, scale, and lock it on target pages.","s3.t":"Download Signed PDF","s3.d":"Click download to merge all vector signatures and stamps into a single PDF document.","rev.badge":"Real Results","rev.title":"Trusted by Professionals Worldwide","rev.sub":"See how lawyers, consultants, and companies streamline contract signatures with total privacy.","faq.badge":"FAQ","faq.title":"Frequently Asked Questions","faq.sub":"Everything you need to know about SignAdmin's local PDF signing technology.","q1":"Is SignAdmin 100% free to use?","a1":"Yes! SignAdmin is completely free to use without any hidden fees, subscription plans, or artificial limits on the number of signatures or documents.","q2":"Are my PDF files uploaded to any external server?","a2":"Never. All rendering and vector embedding are executed 100% client-side directly inside your browser engine via WebAssembly, PDF.js, and pdf-lib. Your files stay on your device.","q3":"Can I sign multi-page documents?","a3":"Yes! You can navigate through multi-page documents, place signatures and stamps on specific pages, click 'Lock Signature on Page', and merge everything in one download.","q4":"Are drawn signatures transparent over document text?","a4":"Yes, drawn signatures and imported PNGs maintain 100% alpha transparency so they overlay cleanly without creating white background boxes over document text.","q5":"Is SignAdmin compliant with GDPR and eIDAS?","a5":"Absolutely. Because zero personal data or document content is transmitted over the network, GDPR compliance and eIDAS electronic signature standards are fully preserved.","ctaB.title":"Sign & Stamp Your Documents Today","ctaB.sub":"Join thousands of professionals using the fastest, 100% private online PDF signer.","ctaB.btn":"Start Signing PDF Now →","seo.title":"The Best Free Online PDF Signer & Stamp Generator","seo.p1":"SignAdmin is a free online PDF signing and stamping application. Processed 100% client-side with pdf-lib & PDF.js.","seo.p2":"Your files never leave your computer. 100% local processing, GDPR compliant and eIDAS ready.","foot.brandDesc":"100% Client-Side PDF signing & stamping engine. Zero server uploads. Total confidentiality guaranteed.","foot.c1":"Quick Tools","foot.c2":"Security & Legal","foot.c3":"International Keywords","foot.draw":"Draw Signature","foot.type":"Cursive Generator","foot.stamp":"Official Stamp Maker","foot.privacy":"100% Local Privacy","foot.eidas":"eIDAS Compliance","foot.multi":"Multi-Page Signing","footer.copy":"© 2026 SignAdmin. All rights reserved. 100% Local Browser Engine.","toast.pdf":"✅ PDF loaded!","toast.sigApplied":"✅ Signature previewed! Drag & resize it or click 'Lock Signature'.","toast.stampApplied":"✅ Stamp previewed! Drag & resize it or click 'Lock Stamp'.","toast.pngImported":"🖼️ PNG imported!","toast.dl":"✅ PDF downloaded!","toast.noPdf":"⚠️ Please upload a PDF file first.","toast.noSig":"⚠️ Please draw, type or upload a signature first.","toast.noStamp":"⚠️ Please configure a stamp first.","toast.committed":"✓ Signature locked on Page ","toast.reset":"🔄 Ready for a new PDF!"},
-fr:{"nav.editor":"Éditeur","nav.features":"Fonctionnalités","nav.how":"Comment ça marche","nav.faq":"FAQ","nav.about":"À propos","cta":"Signer un PDF →","hero.badge":"✨ Éditeur PDF 100% Gratuit & Privé","hero.h1a":"Signez & Tamponnez","hero.h1b":"Tout PDF en Ligne","hero.sub":"Signature et tamponnage de PDF rapides. Fond transparent, support multi-pages & téléchargement local.","dz.title":"Déposez votre document PDF ici","dz.sub":"ou cliquez pour parcourir — 100% privé & local","dz.btn":"Choisir un fichier PDF","tab.sig":"Signature","tab.stamp":"Tampon","sig.draw":"Dessiner","sig.img":"Image","sig.type":"Taper","sig.canvas":"Dessiner Signature (Fond Transparent)","sig.clear":"Effacer","sig.apply":"✓ Aperçu sur le Document","sig.upload":"Importer une Image PNG","sig.png.hint":"Cliquez ou glissez une signature PNG transparente","sig.typeText":"Votre Nom","sig.color":"Couleur","sig.pos":"Page Cible & Position (px)","sig.page":"Page Cible","sig.lockPageBtn":"✓ Verrouiller sur la Page","pos.w":"Largeur","pos.h":"Hauteur","stamp.text":"Texte","stamp.png":"PNG","stamp.main":"Texte Principal","stamp.sub":"Sous-texte","stamp.shape":"Forme","stamp.color":"Couleur","stamp.apply":"✓ Aperçu du Tampon","stamp.png.label":"Importer un Tampon PNG","stamp.png.hint":"Cliquez ou glissez un PNG (fond transparent)","stamp.pos":"Page Cible & Position (px)","stamp.page":"Page Cible","stamp.lockPageBtn":"✓ Verrouiller le Tampon sur la Page","sh.c":"Cercle","sh.r":"Rect","sh.s":"Carré","prev.dl":"⬇ Télécharger le PDF Signé","prev.newPdf":"✕ Nouveau PDF","applied.title":"Signatures & Tampons Appliqués","applied.empty":"Aucune signature appliquée pour le moment.","feat.badge":"Fonctionnalités Avancées","feat.title":"Tout ce dont vous avez besoin pour signer vos PDF","feat.sub":"Des outils 100% locaux qui automatisent vos signatures, tampons et garantissent la sécurité de vos documents.","f1.t":"Signatures 100% Transparentes","f1.d":"Les signatures dessinées et les PNG importés conservent une transparence totale sur le texte du PDF sans pavé blanc.","f2.t":"Signature Multi-Pages","f2.d":"Fixez des signatures page par page sur des documents multi-pages avant de tout télécharger en 1 seul clic.","f3.t":"Poignées de Placement","f3.d":"Positionnez et redimensionnez vos signatures et tampons directement sur le document avec les poignées d'angle.","f4.t":"Générateur de Tampon Officiel","f4.d":"Créez des tampons ronds, rectangulaires ou carrés d'approbation avec vos propres textes et couleurs.","f5.t":"Écriture Manuscrite Cursive","f5.d":"Tapez votre nom pour générer une signature manuscrite élégante en quelques secondes.","f6.t":"Aucun Envoi sur Serveur","f6.d":"Propulsé 100% localement par pdf-lib & PDF.js. Vos fichiers ne quittent jamais votre navigateur.","how.badge":"Facile & Rapide","how.title":"Signez & Tamponnez tout PDF en 3 Étapes","how.sub":"Sans création de compte, sans installation de logiciel, 100% gratuit pour toujours.","s1.t":"Chargez votre PDF","s1.d":"Glissez-déposez votre document PDF dans l'éditeur. Il s'ouvre instantanément.","s2.t":"Positionnez & Verrouillez","s2.d":"Dessinez, tapez ou importez votre signature, puis ajustez et verrouillez sur chaque page.","s3.t":"Téléchargez le PDF Signé","s3.d":"Cliquez sur télécharger pour fusionner toutes vos signatures dans votre PDF final.","rev.badge":"Résultats Réels","rev.title":"Recommandé par les Professionnels","rev.sub":"Découvrez comment les avocats et consultants signent leurs contrats en toute confidentialité.","faq.badge":"FAQ","faq.title":"Foire Aux Questions","faq.sub":"Tout ce que vous devez savoir sur la technologie de signature PDF locale de SignAdmin.","q1":"Est-ce que SignAdmin est 100% gratuit ?","a1":"Oui ! SignAdmin est entièrement gratuit, sans frais cachés, sans abonnement et sans limite sur le nombre de PDF signés.","q2":"Mes fichiers PDF sont-ils envoyés sur un serveur ?","a2":"Jamais. Tout le traitement et le rendu vectoriel sont exécutés 100% localement dans votre navigateur via pdf-lib. Vos documents restent confidentiels.","q3":"Puis-je signer des documents multi-pages ?","a3":"Oui ! Vous pouvez naviguer sur les différentes pages, placer et verrouiller des signatures sur chaque page, et tout télécharger en une fois.","q4":"Les signatures sont-elles transparentes sur le texte ?","a4":"Oui, les signatures dessinées et les images PNG conservent une transparence alpha totale pour s'intégrer parfaitement sur le texte sans carré blanc.","q5":"SignAdmin est-il conforme au RGPD et à eIDAS ?","a5":"Absolument. Comme aucune donnée personnelle ou document ne transite sur le réseau, la conformité RGPD et eIDAS est garantie par nature.","ctaB.title":"Signez & Tamponnez vos PDF Dès Aujourd'hui","ctaB.sub":"Rejoignez des milliers de professionnels utilisant le firmateur PDF le plus rapide et 100% privé.","ctaB.btn":"Démarrer la Signature PDF →","seo.title":"Le Meilleur Outil Gratuit pour Signer un PDF en Ligne","seo.p1":"SignAdmin est un outil puissant et 100% gratuit de signature et tamponnage PDF en ligne. Vos fichiers sont traités exclusivement dans votre navigateur via pdf-lib & PDF.js.","seo.p2":"Aucun document ne quitte votre ordinateur. Confidentialité totale, conformité RGPD et eIDAS garanties.","foot.brandDesc":"Moteur de signature PDF 100% local. Aucun envoi sur serveur. Confidentialité totale garantie.","foot.c1":"Outils Rapides","foot.c2":"Sécurité & Légal","foot.c3":"Mots-Clés SEO","foot.draw":"Dessiner Signature","foot.type":"Écriture Cursive","foot.stamp":"Générateur de Tampon","foot.privacy":"Confidentialité 100% Locale","foot.eidas":"Conformité eIDAS","foot.multi":"Signature Multi-Pages","footer.copy":"© 2026 SignAdmin. Tous droits réservés. Traitement local dans le navigateur.","toast.pdf":"✅ PDF chargé !","toast.sigApplied":"✅ Aperçu placé ! Déplacez-le puis cliquez sur 'Verrouiller sur la Page'.","toast.stampApplied":"✅ Tampon en aperçu ! Déplacez-le puis cliquez sur 'Verrouiller'.","toast.pngImported":"🖼️ Image PNG importée !","toast.dl":"✅ PDF téléchargé !","toast.noPdf":"⚠️ Veuillez d'abord charger un fichier PDF.","toast.noSig":"⚠️ Veuillez d'abord dessiner, taper ou importer une signature.","toast.noStamp":"⚠️ Veuillez d'abord configurer un tampon.","toast.committed":"✓ Signature verrouillée sur la Page ","toast.reset":"🔄 Prêt pour un nouveau PDF !"},
-es:{"nav.editor":"Editor","nav.features":"Características","nav.how":"Cómo funciona","nav.faq":"FAQ","nav.about":"Acerca de","cta":"Firmar PDF Ahora →","hero.badge":"✨ Editor PDF 100% Gratuito & Privado","hero.h1a":"Firma y Sella","hero.h1b":"Cualquier PDF Online","hero.sub":"Firma rápida de PDF. Fondo transparente, soporte multi-página y descarga local.","dz.title":"Arrastra y suelta tu documento PDF aquí","dz.sub":"o haz clic para buscar — 100% privado & local","dz.btn":"Elegir archivo PDF","tab.sig":"Firma","tab.stamp":"Sello","sig.draw":"Dibujar","sig.img":"Imagen","sig.type":"Escribir","sig.canvas":"Dibujar Firma (Fondo Transparente)","sig.clear":"Borrar","sig.apply":"✓ Vista Previa en Documento","sig.upload":"Subir Imagen PNG","sig.png.hint":"Haz clic o arrastra una firma PNG transparente","sig.typeText":"Tu Nombre","sig.color":"Color","sig.pos":"Página Destino & Posición (px)","sig.page":"Página Destino","sig.lockPageBtn":"✓ Bloquear Firma en la Página","pos.w":"Ancho","pos.h":"Alto","stamp.text":"Texto","stamp.png":"PNG","stamp.main":"Texto Principal","stamp.sub":"Subtexto","stamp.shape":"Forma","stamp.color":"Color","stamp.apply":"✓ Vista Previa del Sello","stamp.png.label":"Importar Sello PNG","stamp.png.hint":"Haz clic o arrastra PNG (transparent bg)","stamp.pos":"Página Destino & Posición (px)","stamp.page":"Página Destino","stamp.lockPageBtn":"✓ Bloquear Sello en la Página","sh.c":"Círculo","sh.r":"Rect","sh.s":"Carré","prev.dl":"⬇ Descargar PDF Firmado","prev.newPdf":"✕ Nuevo PDF","applied.title":"Firmas y Sellos Aplicados","applied.empty":"Aún no hay firmas aplicadas.","feat.badge":"Características Avanzadas","feat.title":"Todo lo que necesitas para firmar tus PDFs","feat.sub":"Herramientas 100% locales que automatizan firmas, sellos y mantienen tus documentos seguros.","f1.t":"Firmas 100% Transparentes","f1.d":"Las firmas dibujadas y los PNG conservan transparencia total sobre el texto del PDF sin recuadros blancos.","f2.t":"Firma Multi-Página","f2.d":"Fija firmas página por página en documentos multi-página antes de descargar todo en un clic.","f3.t":"Tiradores de Posicionamiento","f3.d":"Posiciona y escala tus firmas directamente sobre el documento con los tiradores de esquina.","f4.t":"Generador de Sellos","f4.d":"Crea sellos redondos, rectangulares o cuadrados de aprobación con tus propios textos y colores.","f5.t":"Escritura Cursiva","f5.d":"Escribe tu nombre para generar una firma manuscrita elegante en segundos.","f6.t":"Sin Subir a Servidores","f6.d":"Impulsado 100% localmente por pdf-lib & PDF.js. Tus archivos nunca salen de tu navegador.","how.badge":"Fácil & Rápido","how.title":"Firma y Sella Cualquier PDF en 3 Pasos","how.sub":"Sin registro de cuenta, sin instalar software, 100% gratis para siempre.","s1.t":"Sube tu PDF","s1.d":"Arrastra tu archivo PDF al editor. Se abre al instante en tu navegador.","s2.t":"Posiciona y Bloquea","s2.d":"Dibuja, escribe o importa tu firma, ajusta y bloquea en cada página.","s3.t":"Descarga el PDF Firmado","s3.d":"Haz clic en descargar para integrar todas tus firmas en tu archivo PDF final.","rev.badge":"Resultados Reales","rev.title":"Recomendado por Profesionales","rev.sub":"Vea cómo abogados y consultores firman sus contratos con total privacidad.","faq.badge":"FAQ","faq.title":"Preguntas Frecuentes","faq.sub":"Todo lo que necesitas saber sobre la tecnología de firma PDF local de SignAdmin.","q1":"¿Es SignAdmin 100% gratuito?","a1":"¡Sí! SignAdmin es completamente gratuito sin cargos ocultos, planes de suscripción ni límites en la cantidad de PDFs firmados.","q2":"¿Mis archivos PDF se suben a algún servidor?","a2":"Nunca. Todo el procesamiento se ejecuta 100% localmente en tu navegador mediante pdf-lib. Tus documentos permanecen privados.","q3":"¿Puedo firmar documentos de varias páginas?","a3":"¡Sí! Puedes navegar por varias páginas, colocar y bloquear firmas en páginas específicas y descargarlo todo en un clic.","q4":"¿Las firmas son transparentes sobre el texto?","a4":"Sí, las firmas dibujadas y las imágenes PNG conservan transparencia total sin generar cuadros blancos sobre el texto.","q5":"¿SignAdmin cumple con el RGPD y eIDAS?","a5":"Absolutamente. Como no se transmite ningún dato ni archivo por la red, el cumplimiento del RGPD y eIDAS está garantizado.","ctaB.title":"Firma y Sella tus Documentos Hoy","ctaB.sub":"Únete a miles de profesionales que usan el firmador PDF más rápido y 100% privado.","ctaB.btn":"Comenzar a Firmar PDF Ahora →","seo.title":"El Mejor Firmador de PDF Gratis Online","seo.p1":"SignAdmin es una herramienta gratuita de firma y sellado de PDF en línea. Procesamiento 100% local en tu navegador.","seo.p2":"Tus archivos nunca salen de tu ordenador. Máxima privacidad, cumplimiento RGPD y eIDAS.","foot.brandDesc":"Motor de firma de PDF 100% local. Sin subir a servidores. Privacidad total garantizada.","foot.c1":"Herramientas","foot.c2":"Seguridad & Legal","foot.c3":"Palabras Clave SEO","foot.draw":"Dibujar Firma","foot.type":"Escritura Cursiva","foot.stamp":"Generador de Sellos","foot.privacy":"Privacidad 100% Local","foot.eidas":"Cumplimiento eIDAS","foot.multi":"Firma Multi-Página","footer.copy":"© 2026 SignAdmin. Todos los derechos reservados. Procesamiento local en el navegador.","toast.pdf":"✅ ¡PDF cargado!","toast.sigApplied":"✅ ¡Vista previa colocada! Arrástrala o haz clic en 'Bloquear en Página'.","toast.stampApplied":"✅ ¡Sello en vista previa! Arrástralo o haz clic en 'Bloquear'.","toast.pngImported":"🖼️ ¡Imagen PNG importada!","toast.dl":"✅ ¡PDF descargado!","toast.noPdf":"⚠️ Por favor sube primero un archivo PDF.","toast.noSig":"⚠️ Por favor dibuja, escribe o sube una firma primero.","toast.noStamp":"⚠️ Por favor configura un sello primero.","toast.committed":"✓ ¡Firma bloqueada en la Página ","toast.reset":"🔄 ¡Listo para un nuevo PDF!"}
+en:{"nav.editor":"Editor","nav.features":"Features","nav.how":"How it Works","nav.faq":"FAQ","nav.about":"About","cta":"Sign PDF Now →","hero.badge":"✨ 100% Free & Private PDF Editor","hero.h1a":"Sign & Stamp","hero.h1b":"Any PDF Online","hero.sub":"Fast, secure PDF signing. Transparent PNG signatures, multi-page support & instant local download.","dz.title":"Drop your PDF document here","dz.sub":"or click to browse — 100% private & local processing","dz.btn":"Choose PDF File","tab.sig":"Signature","tab.stamp":"Stamp","sig.draw":"Draw","sig.img":"Image","sig.type":"Type","sig.canvas":"Draw Signature (Transparent BG)","sig.clear":"Clear","sig.apply":"✓ Preview on Document","sig.upload":"Upload PNG Image","sig.png.hint":"Click or drag a transparent PNG","sig.typeText":"Your Name","sig.color":"Color","sig.pos":"Target Page & Position (px)","sig.page":"Target Page","sig.lockPageBtn":"✓ Lock Signature on Page","pos.w":"Width","pos.h":"Height","stamp.text":"Text","stamp.png":"PNG","stamp.main":"Main Text","stamp.sub":"Sub Text","stamp.shape":"Shape Style","stamp.color":"Color","stamp.apply":"✓ Preview Stamp on Document","stamp.png.label":"Import PNG Stamp","stamp.png.hint":"Click or drag PNG (transparent bg)","stamp.pos":"Target Page & Position (px)","stamp.page":"Target Page","stamp.lockPageBtn":"✓ Lock Stamp on Page","sh.c":"Circle","sh.r":"Rect","sh.s":"Square","prev.dl":"⬇ Download Signed PDF","prev.newPdf":"✕ New PDF","applied.title":"Applied Signatures & Stamps","applied.empty":"No signatures applied yet.","feat.badge":"Next-Level Features","feat.title":"Everything You Need for Smarter PDF Signing","feat.sub":"Powerful, 100% client-side tools that automate signatures, stamps, and keep every document secure.","f1.t":"100% Transparent Signatures","f1.d":"Drawn signatures and imported PNGs maintain total background transparency over your PDF text with zero white boxes.","f2.t":"Multi-Page Document Signing","f2.d":"Commit signatures page by page across multi-page documents before downloading everything in one single click.","f3.t":"Drag & Resize Handles","f3.d":"Position and scale your signatures or stamps visually with interactive corner handles directly on the rendered document.","f4.t":"Custom Stamp Generator","f4.d":"Create official round, rectangular, or square approval seals with custom text, subtext, and signature colors.","f5.t":"Cursive Font Generator","f5.d":"Type your name to generate a beautiful handwritten signature in seconds using specialized Google Fonts.","f6.t":"Zero Server Uploads","f6.d":"Powered 100% locally by pdf-lib & PDF.js in WebAssembly. Your files never leave your browser engine.","how.badge":"Easy & Fast","how.title":"Sign & Stamp Any PDF in 3 Simple Steps","how.sub":"No account required, no software installation, 100% free forever.","s1.t":"Upload Your PDF","s1.d":"Drag and drop your PDF file into the dropzone. It opens instantly inside your browser.","s2.t":"Position & Lock","s2.d":"Draw, type or import your signature, then drag, scale, and lock it on target pages.","s3.t":"Download Signed PDF","s3.d":"Click download to merge all vector signatures and stamps into a single PDF document.","rev.badge":"Real Results","rev.title":"Trusted by Professionals Worldwide","rev.sub":"See how lawyers, consultants, and companies streamline contract signatures with total privacy.","faq.badge":"FAQ","faq.title":"Frequently Asked Questions","faq.sub":"Everything you need to know about SignAdmin's local PDF signing technology.","q1":"Is SignAdmin 100% free to use?","a1":"Yes! SignAdmin is completely free to use without any hidden fees, subscription plans, or artificial limits on the number of signatures or documents.","q2":"Are my PDF files uploaded to any external server?","a2":"Never. All rendering and vector embedding are executed 100% client-side directly inside your browser engine via WebAssembly, PDF.js, and pdf-lib. Your files stay on your device.","q3":"Can I sign multi-page documents?","a3":"Yes! You can navigate through multi-page documents, place signatures and stamps on specific pages, click 'Lock Signature on Page', and merge everything in one download.","q4":"Are drawn signatures transparent over document text?","a4":"Yes, drawn signatures and imported PNGs maintain 100% alpha transparency so they overlay cleanly without creating white background boxes over document text.","q5":"Is SignAdmin compliant with GDPR and eIDAS?","a5":"Absolutely. Because zero personal data or document content is transmitted over the network, GDPR compliance and eIDAS electronic signature standards are fully preserved.","ctaB.title":"Sign & Stamp Your Documents Today","ctaB.sub":"Join thousands of professionals using the fastest, 100% private online PDF signer.","ctaB.btn":"Start Signing PDF Now →","seo.title":"The Best Free Online PDF Signer & Stamp Generator","seo.p1":"SignAdmin is a free online PDF signing and stamping application. Processed 100% client-side with pdf-lib & PDF.js.","seo.p2":"Your files never leave your computer. 100% local processing, GDPR compliant and eIDAS ready.","foot.brandDesc":"100% Client-Side PDF signing & stamping engine. Zero server uploads. Total confidentiality guaranteed.","foot.c1":"Navigation","foot.c2":"Security & Legal","foot.c3":"Keywords","foot.draw":"Draw Signature","foot.type":"Cursive Generator","foot.stamp":"Official Stamp Maker","foot.privacy":"100% Local Privacy","foot.eidas":"eIDAS Compliance","foot.multi":"Multi-Page Signing","footer.copy":"© 2026 SignAdmin. All rights reserved. 100% Local Browser Engine.","toast.pdf":"✅ PDF loaded!","toast.sigApplied":"✅ Signature previewed! Drag & resize it or click 'Lock Signature'.","toast.stampApplied":"✅ Stamp previewed! Drag & resize it or click 'Lock Stamp'.","toast.pngImported":"🖼️ PNG imported!","toast.dl":"✅ PDF downloaded!","toast.noPdf":"⚠️ Please upload a PDF file first.","toast.noSig":"⚠️ Please draw, type or upload a signature first.","toast.noStamp":"⚠️ Please configure a stamp first.","toast.committed":"✓ Signature locked on Page ","toast.reset":"🔄 Ready for a new PDF!"},
+fr:{"nav.editor":"Éditeur","nav.features":"Fonctionnalités","nav.how":"Comment ça marche","nav.faq":"FAQ","nav.about":"À propos","cta":"Signer un PDF →","hero.badge":"✨ Éditeur PDF 100% Gratuit & Privé","hero.h1a":"Signez & Tamponnez","hero.h1b":"Tout PDF en Ligne","hero.sub":"Signature et tamponnage de PDF rapides. Fond transparent, support multi-pages & téléchargement local.","dz.title":"Déposez votre document PDF ici","dz.sub":"ou cliquez pour parcourir — 100% privé & local","dz.btn":"Choisir un fichier PDF","tab.sig":"Signature","tab.stamp":"Tampon","sig.draw":"Dessiner","sig.img":"Image","sig.type":"Taper","sig.canvas":"Dessiner Signature (Fond Transparent)","sig.clear":"Effacer","sig.apply":"✓ Aperçu sur le Document","sig.upload":"Importer une Image PNG","sig.png.hint":"Cliquez ou glissez une signature PNG transparente","sig.typeText":"Votre Nom","sig.color":"Couleur","sig.pos":"Page Cible & Position (px)","sig.page":"Page Cible","sig.lockPageBtn":"✓ Verrouiller sur la Page","pos.w":"Largeur","pos.h":"Hauteur","stamp.text":"Texte","stamp.png":"PNG","stamp.main":"Texte Principal","stamp.sub":"Sous-texte","stamp.shape":"Forme","stamp.color":"Couleur","stamp.apply":"✓ Aperçu du Tampon","stamp.png.label":"Importer un Tampon PNG","stamp.png.hint":"Cliquez ou glissez un PNG (fond transparent)","stamp.pos":"Page Cible & Position (px)","stamp.page":"Page Cible","stamp.lockPageBtn":"✓ Verrouiller le Tampon sur la Page","sh.c":"Cercle","sh.r":"Rect","sh.s":"Carré","prev.dl":"⬇ Télécharger le PDF Signé","prev.newPdf":"✕ Nouveau PDF","applied.title":"Signatures & Tampons Appliqués","applied.empty":"Aucune signature appliquée pour le moment.","feat.badge":"Fonctionnalités Avancées","feat.title":"Tout ce dont vous avez besoin pour signer vos PDF","feat.sub":"Des outils 100% locaux qui automatisent vos signatures, tampons et garantissent la sécurité de vos documents.","f1.t":"Signatures 100% Transparentes","f1.d":"Les signatures dessinées et les PNG importés conservent une transparence totale sur le texte du PDF sans pavé blanc.","f2.t":"Signature Multi-Pages","f2.d":"Fixez des signatures page par page sur des documents multi-pages avant de tout télécharger en 1 seul clic.","f3.t":"Poignées de Placement","f3.d":"Positionnez et redimensionnez vos signatures et tampons directement sur le document avec les poignées d'angle.","f4.t":"Générateur de Tampon Officiel","f4.d":"Créez des tampons ronds, rectangulaires ou carrés d'approbation avec vos propres textes et couleurs.","f5.t":"Écriture Manuscrite Cursive","f5.d":"Tapez votre nom pour générer une signature manuscrite élégante en quelques secondes.","f6.t":"Aucun Envoi sur Serveur","f6.d":"Propulsé 100% localement par pdf-lib & PDF.js. Vos fichiers ne quittent jamais votre navigateur.","how.badge":"Facile & Rapide","how.title":"Signez & Tamponnez tout PDF en 3 Étapes","how.sub":"Sans création de compte, sans installation de logiciel, 100% gratuit pour toujours.","s1.t":"Chargez votre PDF","s1.d":"Glissez-déposez votre document PDF dans l'éditeur. Il s'ouvre instantanément.","s2.t":"Positionnez & Verrouillez","s2.d":"Dessinez, tapez ou importez votre signature, puis ajustez et verrouillez sur chaque page.","s3.t":"Téléchargez le PDF Signé","s3.d":"Cliquez sur télécharger pour fusionner toutes vos signatures dans votre PDF final.","rev.badge":"Résultats Réels","rev.title":"Recommandé par les Professionnels","rev.sub":"Découvrez comment les avocats et consultants signent leurs contrats en toute confidentialité.","faq.badge":"FAQ","faq.title":"Foire Aux Questions","faq.sub":"Tout ce que vous devez savoir sur la technologie de signature PDF locale de SignAdmin.","q1":"Est-ce que SignAdmin est 100% gratuit ?","a1":"Oui ! SignAdmin est entièrement gratuit, sans frais cachés, sans abonnement et sans limite sur le nombre de PDF signés.","q2":"Mes fichiers PDF sont-ils envoyés sur un serveur ?","a2":"Jamais. Tout le traitement et le rendu vectoriel sont exécutés 100% localement dans votre navigateur via pdf-lib. Vos documents restent confidentiels.","q3":"Puis-je signer des documents multi-pages ?","a3":"Oui ! Vous pouvez naviguer sur les différentes pages, placer et verrouiller des signatures sur chaque page, et tout télécharger en une fois.","q4":"Les signatures sont-elles transparentes sur le texte ?","a4":"Oui, les signatures dessinées et les images PNG conservent une transparence alpha totale pour s'intégrer parfaitement sur le texte sans carré blanc.","q5":"SignAdmin est-il conforme au RGPD et à eIDAS ?","a5":"Absolument. Comme aucune donnée personnelle ou document ne transite sur le réseau, la conformité RGPD et eIDAS est garantie par nature.","ctaB.title":"Signez & Tamponnez vos PDF Dès Aujourd'hui","ctaB.sub":"Rejoignez des milliers de professionnels utilisant le firmateur PDF le plus rapide et 100% privé.","ctaB.btn":"Démarrer la Signature PDF →","seo.title":"Le Meilleur Outil Gratuit pour Signer un PDF en Ligne","seo.p1":"SignAdmin est un outil puissant et 100% gratuit de signature et tamponnage PDF en ligne. Vos fichiers sont traités exclusivement dans votre navigateur via pdf-lib & PDF.js.","seo.p2":"Aucun document ne quitte votre ordinateur. Confidentialité totale, conformité RGPD et eIDAS garanties.","foot.brandDesc":"Moteur de signature PDF 100% local. Aucun envoi sur serveur. Confidentialité totale garantie.","foot.c1":"Navigation","foot.c2":"Sécurité & Légal","foot.c3":"Mots-Clés","foot.draw":"Dessiner Signature","foot.type":"Écriture Cursive","foot.stamp":"Générateur de Tampon","foot.privacy":"Confidentialité 100% Locale","foot.eidas":"Conformité eIDAS","foot.multi":"Signature Multi-Pages","footer.copy":"© 2026 SignAdmin. Tous droits réservés. Traitement local dans le navigateur.","toast.pdf":"✅ PDF chargé !","toast.sigApplied":"✅ Aperçu placé ! Déplacez-le puis cliquez sur 'Verrouiller sur la Page'.","toast.stampApplied":"✅ Tampon en aperçu ! Déplacez-le puis cliquez sur 'Verrouiller'.","toast.pngImported":"🖼️ Image PNG importée !","toast.dl":"✅ PDF téléchargé !","toast.noPdf":"⚠️ Veuillez d'abord charger un fichier PDF.","toast.noSig":"⚠️ Veuillez d'abord dessiner, taper ou importer une signature.","toast.noStamp":"⚠️ Veuillez d'abord configurer un tampon.","toast.committed":"✓ Signature verrouillée sur la Page ","toast.reset":"🔄 Prêt pour un nouveau PDF !"},
+es:{"nav.editor":"Editor","nav.features":"Características","nav.how":"Cómo funciona","nav.faq":"FAQ","nav.about":"Acerca de","cta":"Firmar PDF Ahora →","hero.badge":"✨ Editor PDF 100% Gratuito & Privado","hero.h1a":"Firma y Sella","hero.h1b":"Cualquier PDF Online","hero.sub":"Firma rápida de PDF. Fondo transparente, soporte multi-página y descarga local.","dz.title":"Arrastra y suelta tu documento PDF aquí","dz.sub":"o haz clic para buscar — 100% privado & local","dz.btn":"Elegir archivo PDF","tab.sig":"Firma","tab.stamp":"Sello","sig.draw":"Dibujar","sig.img":"Imagen","sig.type":"Escribir","sig.canvas":"Dibujar Firma (Fondo Transparente)","sig.clear":"Borrar","sig.apply":"✓ Vista Previa en Documento","sig.upload":"Subir Imagen PNG","sig.png.hint":"Haz clic o arrastra una firma PNG transparente","sig.typeText":"Tu Nombre","sig.color":"Color","sig.pos":"Página Destino & Posición (px)","sig.page":"Página Destino","sig.lockPageBtn":"✓ Bloquear Firma en la Página","pos.w":"Ancho","pos.h":"Alto","stamp.text":"Texto","stamp.png":"PNG","stamp.main":"Texto Principal","stamp.sub":"Subtexto","stamp.shape":"Forma","stamp.color":"Color","stamp.apply":"✓ Vista Previa del Sello","stamp.png.label":"Importar Sello PNG","stamp.png.hint":"Haz clic o arrastra PNG (transparent bg)","stamp.pos":"Página Destino & Posición (px)","stamp.page":"Página Destino","stamp.lockPageBtn":"✓ Bloquear Sello en la Página","sh.c":"Círculo","sh.r":"Rect","sh.s":"Carré","prev.dl":"⬇ Descargar PDF Firmado","prev.newPdf":"✕ Nuevo PDF","applied.title":"Firmas y Sellos Aplicados","applied.empty":"Aún no hay firmas aplicadas.","feat.badge":"Características Avanzadas","feat.title":"Todo lo que necesitas para firmar tus PDFs","feat.sub":"Herramientas 100% locales que automatizan firmas, sellos y mantienen tus documentos seguros.","f1.t":"Firmas 100% Transparentes","f1.d":"Las firmas dibujadas y los PNG conservan transparencia total sobre el texto del PDF sin recuadros blancos.","f2.t":"Firma Multi-Página","f2.d":"Fija firmas página por página en documentos multi-página antes de descargar todo en un clic.","f3.t":"Tiradores de Posicionamiento","f3.d":"Posiciona y escala tus firmas directamente sobre el documento con los tiradores de esquina.","f4.t":"Generador de Sellos","f4.d":"Crea sellos redondos, rectangulares o cuadrados de aprobación con tus propios textos y colores.","f5.t":"Escritura Cursiva","f5.d":"Escribe tu nombre para generar una firma manuscrita elegante en segundos.","f6.t":"Sin Subir a Servidores","f6.d":"Impulsado 100% localmente por pdf-lib & PDF.js. Tus archivos nunca salen de tu navegador.","how.badge":"Fácil & Rápido","how.title":"Firma y Sella Cualquier PDF en 3 Pasos","how.sub":"Sin registro de cuenta, sin instalar software, 100% gratis para siempre.","s1.t":"Sube tu PDF","s1.d":"Arrastra tu archivo PDF al editor. Se abre al instante en tu navegador.","s2.t":"Posiciona y Bloquea","s2.d":"Dibuja, escribe o importa tu firma, ajusta y bloquea en cada página.","s3.t":"Descarga el PDF Firmado","s3.d":"Haz clic en descargar para integrar todas tus firmas en tu archivo PDF final.","rev.badge":"Resultados Reales","rev.title":"Recomendado por Profesionales","rev.sub":"Vea cómo abogados y consultores firman sus contratos con total privacidad.","faq.badge":"FAQ","faq.title":"Preguntas Frecuentes","faq.sub":"Todo lo que necesitas saber sobre la tecnología de firma PDF local de SignAdmin.","q1":"¿Es SignAdmin 100% gratuito?","a1":"¡Sí! SignAdmin es completamente gratuito sin cargos ocultos, planes de suscripción ni límites en la cantidad de PDFs firmados.","q2":"¿Mis archivos PDF se suben a algún servidor?","a2":"Nunca. Todo el procesamiento se ejecuta 100% localmente en tu navegador mediante pdf-lib. Tus documentos permanecen privados.","q3":"¿Puedo firmar documentos de varias páginas?","a3":"¡Sí! Puedes navegar por varias páginas, colocar y bloquear firmas en páginas específicas y descargarlo todo en un clic.","q4":"¿Las firmas son transparentes sobre el texto?","a4":"Sí, las firmas dibujadas y las imágenes PNG conservan transparencia total sin generar cuadros blancos sobre el texto.","q5":"¿SignAdmin cumple con el RGPD y eIDAS?","a5":"Absolutamente. Como no se transmite ningún dato ni archivo por la red, el cumplimiento del RGPD y eIDAS está garantizado.","ctaB.title":"Firma y Sella tus Documentos Hoy","ctaB.sub":"Únete a miles de profesionales que usan el firmador PDF más rápido y 100% privado.","ctaB.btn":"Comenzar a Firmar PDF Ahora →","seo.title":"El Mejor Firmador de PDF Gratis Online","seo.p1":"SignAdmin es una herramienta gratuita de firma y sellado de PDF en línea. Procesamiento 100% local en tu navegador.","seo.p2":"Tus archivos nunca salen de tu ordenador. Máxima privacidad, cumplimiento RGPD y eIDAS.","foot.brandDesc":"Motor de firma de PDF 100% local. Sin subir a servidores. Privacidad total garantizada.","foot.c1":"Navegación","foot.c2":"Seguridad & Legal","foot.c3":"Palabras Clave","foot.draw":"Dibujar Firma","foot.type":"Escritura Cursiva","foot.stamp":"Generador de Sellos","foot.privacy":"Privacidad 100% Local","foot.eidas":"Cumplimiento eIDAS","foot.multi":"Firma Multi-Página","footer.copy":"© 2026 SignAdmin. Todos los derechos reservados. Procesamiento local en el navegador.","toast.pdf":"✅ ¡PDF cargado!","toast.sigApplied":"✅ ¡Vista previa colocada! Arrástrala o haz clic en 'Bloquear en Página'.","toast.stampApplied":"✅ ¡Sello en vista previa! Arrástralo o haz clic en 'Bloquear'.","toast.pngImported":"🖼️ ¡Imagen PNG importada!","toast.dl":"✅ ¡PDF descargado!","toast.noPdf":"⚠️ Por favor sube primero un archivo PDF.","toast.noSig":"⚠️ Por favor dibuja, escribe o sube una firma primero.","toast.noStamp":"⚠️ Por favor configura un sello primero.","toast.committed":"✓ ¡Firma bloqueada en la Página ","toast.reset":"🔄 ¡Listo para un nuevo PDF!"}
 };
 
 let lang = 'en';
